@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MangaVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="header">
+    <div class="logo" id="logo">
+      <div class="logo-icon">MV</div>
+      <div class="logo-text">MANGA<span>VERSE</span></div>
+    </div>
+
+    <div class="search-bar">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="search-input" placeholder="Search manga..." autocomplete="off" />
+    </div>
+
+    <select id="genre-select" class="genre-select">
+      <option value="">All Genres</option>
+    </select>
+
+    <nav class="nav-links">
+      <button class="nav-btn" id="nav-home"><i class="fa fa-home"></i><span data-i="home">Home</span></button>
+      <button class="nav-btn" id="nav-favorites"><i class="fa fa-heart"></i><span data-i="favorites">Favorites</span></button>
+      <button class="nav-btn" id="nav-history"><i class="fa fa-history"></i><span data-i="history">History</span></button>
+    </nav>
+
+    <div class="header-controls">
+      <button class="lang-btn" id="lang-btn">عر</button>
+      <button class="icon-btn" id="theme-btn"><i class="fa fa-moon"></i></button>
+      <div class="user-area" id="user-area"></div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main"></main>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close"><i class="fa fa-times"></i></button>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-subtitle" id="modal-subtitle"></p>
+      <div class="modal-tabs">
+        <button class="modal-tab" id="tab-login" onclick="App.switchAuthTab('login')"></button>
+        <button class="modal-tab" id="tab-register" onclick="App.switchAuthTab('register')"></button>
+      </div>
+      <div id="auth-form-area"></div>
+      <div id="auth-footer-link" class="modal-footer-text"></div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toasts"></div>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <p data-i="loading">Loading…</p>
+  </div>
+
+  <!-- ===== SCROLL TOP ===== -->
+  <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
